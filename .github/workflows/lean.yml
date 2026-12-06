@@ -37,13 +37,16 @@ jobs:
             .lake
             lake-manifest.json
           key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
-      - run: lake build Challenge
-      - name: Check independent proof modules
+      - name: Compile standalone Solution.lean
         run: |
-          failed=0
-          for f in Partial.lean SmallCase.lean ParityCore.lean MobiusCore.lean LiftCore.lean Geometry.lean CubeCore.lean ShiftBridge.lean AnchorCore.lean; do
-            echo "::group::$f"
-            lake env lean -o ".lake/build/lib/lean/${f%.lean}.olean" "$f" || failed=1
-            echo "::endgroup::"
-          done
-          exit "$failed"
+          set -o pipefail
+          lake env lean Solution.lean 2>&1 | tee lean-check.log
+          if grep -E "sorryAx|declaration uses .sorry." lean-check.log; then exit 1; fi
+          grep -F "'evenOccupation_uniformLocalRightFactors' depends on axioms:" lean-check.log
+      - name: Check exact target and axiom whitelist with Lean comparator
+        run: |
+          printf '\n[[lean_lib]]\nname = "Solution"\n' >> lakefile.toml
+          cat > comparator.json <<'EOF'
+          {"challenge_module":"Challenge","solution_module":"Solution","theorem_names":["evenOccupation_uniformLocalRightFactors"],"permitted_axioms":["propext","Quot.sound","Classical.choice"]}
+          EOF
+          lake comparator --config=comparator.json
