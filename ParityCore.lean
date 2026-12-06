@@ -66,12 +66,12 @@ theorem parity_rigidity_complex {X J : Type*} [Fintype X] [Fintype J]
     ∀ x, (∑ j, f j x) = 0 := by
   classical
   have hRe (x : X) : (∑ j, f j x).re = ∑ j, (f j x).re := by
-    generalize Finset.univ = S
+    generalize (Finset.univ : Finset J) = S
     induction S using Finset.induction_on with
     | empty => simp
     | @insert a S ha ih => simp [Finset.sum_insert ha, Complex.add_re, ih]
   have hIm (x : X) : (∑ j, f j x).im = ∑ j, (f j x).im := by
-    generalize Finset.univ = S
+    generalize (Finset.univ : Finset J) = S
     induction S using Finset.induction_on with
     | empty => simp
     | @insert a S ha ih => simp [Finset.sum_insert ha, Complex.add_im, ih]
