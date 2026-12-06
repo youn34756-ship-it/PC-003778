@@ -1,0 +1,16 @@
+name: Lean partial proof check
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+      - run: lake exe cache get
+      - run: lake build Challenge
+      - run: lake env lean Partial.lean
