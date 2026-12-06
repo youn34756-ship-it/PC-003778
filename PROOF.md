@@ -4,7 +4,7 @@ Jing-Hong Han — College of Science, China Agricultural University
 
 Physics Commons PC-3778, restricted formal target: `evenOccupation_uniformLocalRightFactors`.
 
-**Status:** analytical proof; Lean verification in progress. This establishes the even-occupation annihilator subproblem, not the arbitrary-selection or energy-assignment problem.
+**Status:** the registered even-occupation annihilator theorem has passed Lean 4.35.0 and the official-style `lake comparator` in [GitHub Actions run 28](https://github.com/youn34756-ship-it/PC-003778/actions/runs/47655894081), at [verified commit 2f1e0546](https://github.com/youn34756-ship-it/PC-003778/commit/2f1e0546bd33f43978ac77bf5f04a847aa706c6d). The sharpness proof is analytical; the registered machine-checked statement is the existence theorem. This establishes the even-occupation annihilator subproblem, not the arbitrary-selection or energy-assignment problem. Independent Physics Commons review has not yet occurred.
 
 ## Theorem
 
