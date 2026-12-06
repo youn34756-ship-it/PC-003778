@@ -92,7 +92,9 @@ theorem full_chain_right_factors {N d : ℕ} (hN : 0 < N)
       symm
       apply Finset.sum_eq_single 0
       · intro j _ hj
-        simp [F, hj, embedBlock]
+        simp only [F, if_neg hj, zero_mul]
+        ext u v
+        simp [embedBlock]
       · simp
 
 end PC3778Small
