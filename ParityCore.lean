@@ -32,6 +32,7 @@ theorem parity_rigidity_real {X J : Type*} [Fintype X] [Fintype J]
   have hExpand (x : X) : σ x * (∑ j, f j x)^2 =
       ∑ j, ∑ k, σ x * (f j x * f k x) := by
     simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
+    exact Finset.sum_comm
   have hw : (∑ x, σ x * (∑ j, f j x)^2) = 0 := by
     simp_rw [hExpand]
     rw [Finset.sum_comm]
@@ -64,11 +65,21 @@ theorem parity_rigidity_complex {X J : Type*} [Fintype X] [Fintype J]
       (∀ x, f j (e x) = f j x) ∧ (∀ x, f k (e x) = f k x)) :
     ∀ x, (∑ j, f j x) = 0 := by
   classical
+  have hRe (x : X) : (∑ j, f j x).re = ∑ j, (f j x).re := by
+    generalize Finset.univ = S
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert a S ha ih => simp [Finset.sum_insert ha, Complex.add_re, ih]
+  have hIm (x : X) : (∑ j, f j x).im = ∑ j, (f j x).im := by
+    generalize Finset.univ = S
+    induction S using Finset.induction_on with
+    | empty => simp
+    | @insert a S ha ih => simp [Finset.sum_insert ha, Complex.add_im, ih]
   have hr := parity_rigidity_real σ (fun j x => (f j x).re) hs
     (by
       intro x hx
       have hh := congrArg Complex.re (hz x hx)
-      simpa only [Complex.sum_re, Complex.zero_re] using hh)
+      simpa only [hRe, Complex.zero_re] using hh)
     (by
       intro j k
       obtain ⟨e, he, hj, hk⟩ := hflip j k
@@ -77,15 +88,15 @@ theorem parity_rigidity_complex {X J : Type*} [Fintype X] [Fintype J]
     (by
       intro x hx
       have hh := congrArg Complex.im (hz x hx)
-      simpa only [Complex.sum_im, Complex.zero_im] using hh)
+      simpa only [hIm, Complex.zero_im] using hh)
     (by
       intro j k
       obtain ⟨e, he, hj, hk⟩ := hflip j k
       exact ⟨e, he, fun x => congrArg Complex.im (hj x), fun x => congrArg Complex.im (hk x)⟩)
   intro x
   apply Complex.ext
-  · simpa only [Complex.sum_re, Complex.zero_re] using hr x
-  · simpa only [Complex.sum_im, Complex.zero_im] using hi x
+  · simpa only [hRe, Complex.zero_re] using hr x
+  · simpa only [hIm, Complex.zero_im] using hi x
 
 end PC3778Parity
 
