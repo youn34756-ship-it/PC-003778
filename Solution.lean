@@ -776,7 +776,6 @@ theorem emb_block {s N d : ℕ} (hsN : s ≤ N) (start : Fin N) (M : ChainMatrix
   ext u v
   have he : (⇑(blockEmbedding hsN start) : Fin s → Fin N) = blockSite hsN start := rfl
   simp only [emb, embedBlock, he]
-  split_ifs <;> rfl
 
 end PC3778Geometry
 
