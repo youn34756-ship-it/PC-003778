@@ -666,15 +666,15 @@ theorem emb_add (e : I ↪ J) (M L : Matrix (I → A) (I → A) ℂ) :
     emb e (M + L) = emb e M + emb e L := by
   classical
   ext u v
-  by_cases h : ∀ j ∉ Set.range e, u j = v j <;>
-    simp only [emb, h, if_true, if_false, Matrix.add_apply, add_zero]
+  simp only [emb, Matrix.add_apply]
+  split_ifs <;> simp_all
 
 theorem emb_sub (e : I ↪ J) (M L : Matrix (I → A) (I → A) ℂ) :
     emb e (M - L) = emb e M - emb e L := by
   classical
   ext u v
-  by_cases h : ∀ j ∉ Set.range e, u j = v j <;>
-    simp only [emb, h, if_true, if_false, Matrix.sub_apply, sub_self]
+  simp only [emb, Matrix.sub_apply]
+  split_ifs <;> simp_all
 
 theorem emb_sum {T : Type*} (S : Finset T) (e : I ↪ J)
     (M : T → Matrix (I → A) (I → A) ℂ) :
@@ -720,11 +720,11 @@ theorem emb_trans (e : I ↪ J) (f : J ↪ K)
   by_cases h₁ : ∀ k ∉ Set.range f, u k = v k
   · by_cases h₂ : ∀ j ∉ Set.range e, u (f j) = v (f j)
     · have h₃ := heq.mp ⟨h₁, h₂⟩
-      simp only [h₁, h₂, h₃, if_true]
+      rw [if_pos h₁, if_pos h₂, if_pos h₃]
     · have h₃ : ¬ (∀ k ∉ Set.range (e.trans f), u k = v k) := fun h => h₂ (heq.mpr h).2
-      simp only [h₁, h₂, h₃, if_true, if_false]
+      rw [if_pos h₁, if_neg h₂, if_neg h₃]
   · have h₃ : ¬ (∀ k ∉ Set.range (e.trans f), u k = v k) := fun h => h₁ (heq.mpr h).1
-    simp only [h₁, h₃, if_false]
+    rw [if_neg h₁, if_neg h₃]
 
 /-- Row sum for a fixed occupation shift, on an arbitrary site set. -/
 noncomputable def shiftSum [Fintype A] (M : Matrix (I → A) (I → A) ℂ)
@@ -747,10 +747,13 @@ theorem shiftSum_emb [Fintype A] (e : I ↪ J)
       intro v _
       by_cases h : ∀ j ∉ Set.range e, v j = u j
       · have hh : ∀ j ∉ Set.range e, u j = v j := fun j hj => (h j hj).symm
-        simp only [emb, g, h, hh, if_true]
+        simp only [emb, g]
+        rw [if_pos hh, if_pos h]
       · have hh : ¬ ∀ j ∉ Set.range e, u j = v j := fun h' =>
           h (fun j hj => (h' j hj).symm)
-        simp only [emb, g, h, hh, if_false, ite_self]
+        simp only [emb, g]
+        rw [if_neg hh, if_neg h]
+        split_ifs <;> rfl
     _ = ∑ w : I → A, g (patch e u w) := (sum_patched e u g).symm
     _ = _ := by
       apply Finset.sum_congr rfl
@@ -769,8 +772,11 @@ def blockEmbedding {s N : ℕ} (hsN : s ≤ N) (start : Fin N) : Fin s ↪ Fin N
 
 theorem emb_block {s N d : ℕ} (hsN : s ≤ N) (start : Fin N) (M : ChainMatrix s d) :
     emb (blockEmbedding hsN start) M = embedBlock hsN start M := by
+  classical
   ext u v
-  simp only [emb, embedBlock, blockEmbedding, Function.Embedding.coeFn_mk]
+  have he : (⇑(blockEmbedding hsN start) : Fin s → Fin N) = blockSite hsN start := rfl
+  simp only [emb, embedBlock, he]
+  split_ifs <;> rfl
 
 end PC3778Geometry
 
