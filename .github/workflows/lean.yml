@@ -41,7 +41,7 @@ jobs:
       - name: Check independent proof modules
         run: |
           failed=0
-          for f in Partial.lean SmallCase.lean ParityCore.lean MobiusCore.lean LiftCore.lean Geometry.lean CubeCore.lean; do
+          for f in Partial.lean SmallCase.lean ParityCore.lean MobiusCore.lean LiftCore.lean Geometry.lean CubeCore.lean ShiftBridge.lean AnchorCore.lean; do
             echo "::group::$f"
             lake env lean -o ".lake/build/lib/lean/${f%.lean}.olean" "$f" || failed=1
             echo "::endgroup::"
