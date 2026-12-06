@@ -568,7 +568,8 @@ theorem patch_outside (e : I ↪ J) (u : J → A) (w : I → A) (j : J)
     (hj : j ∉ Set.range e) : patch e u w j = u j := by
   classical
   unfold patch
-  rw [dif_neg hj]
+  have hn : ¬ ∃ i, e i = j := hj
+  rw [dif_neg hn]
 
 theorem patch_restrict (e : I ↪ J) (u v : J → A)
     (h : ∀ j ∉ Set.range e, v j = u j) :
@@ -642,7 +643,11 @@ theorem intOcc_patch (e : I ↪ J) (u : J → A) (w : I → A) :
       rw [patch_outside e u w j hnot]
       exact sub_self _
     _ = _ := by
-      simp [S, Finset.sum_map]
+      unfold S
+      rw [Finset.sum_map]
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [patch_inside]
 
 /-- Generic tensor-with-identity embedding, with any injective indexing of the block. -/
 noncomputable def emb (e : I ↪ J) (M : Matrix (I → A) (I → A) ℂ) :
@@ -661,13 +666,15 @@ theorem emb_add (e : I ↪ J) (M L : Matrix (I → A) (I → A) ℂ) :
     emb e (M + L) = emb e M + emb e L := by
   classical
   ext u v
-  by_cases h : ∀ j ∉ Set.range e, u j = v j <;> simp [emb, h]
+  by_cases h : ∀ j ∉ Set.range e, u j = v j <;>
+    simp only [emb, h, if_true, if_false, Matrix.add_apply, add_zero]
 
 theorem emb_sub (e : I ↪ J) (M L : Matrix (I → A) (I → A) ℂ) :
     emb e (M - L) = emb e M - emb e L := by
   classical
   ext u v
-  by_cases h : ∀ j ∉ Set.range e, u j = v j <;> simp [emb, h]
+  by_cases h : ∀ j ∉ Set.range e, u j = v j <;>
+    simp only [emb, h, if_true, if_false, Matrix.sub_apply, sub_self]
 
 theorem emb_sum {T : Type*} (S : Finset T) (e : I ↪ J)
     (M : T → Matrix (I → A) (I → A) ℂ) :
@@ -710,9 +717,14 @@ theorem emb_trans (e : I ↪ J) (f : J ↪ K)
       M (u ∘ f ∘ e) (v ∘ f ∘ e) else 0 else 0) =
     if (∀ k ∉ Set.range (e.trans f), u k = v k) then
       M (u ∘ f ∘ e) (v ∘ f ∘ e) else 0
-  by_cases h₁ : ∀ k ∉ Set.range f, u k = v k <;>
-    by_cases h₂ : ∀ j ∉ Set.range e, u (f j) = v (f j) <;>
-    simp [← heq, h₁, h₂]
+  by_cases h₁ : ∀ k ∉ Set.range f, u k = v k
+  · by_cases h₂ : ∀ j ∉ Set.range e, u (f j) = v (f j)
+    · have h₃ := heq.mp ⟨h₁, h₂⟩
+      simp only [h₁, h₂, h₃, if_true]
+    · have h₃ : ¬ (∀ k ∉ Set.range (e.trans f), u k = v k) := fun h => h₂ (heq.mpr h).2
+      simp only [h₁, h₂, h₃, if_true, if_false]
+  · have h₃ : ¬ (∀ k ∉ Set.range (e.trans f), u k = v k) := fun h => h₁ (heq.mpr h).1
+    simp only [h₁, h₃, if_false]
 
 /-- Row sum for a fixed occupation shift, on an arbitrary site set. -/
 noncomputable def shiftSum [Fintype A] (M : Matrix (I → A) (I → A) ℂ)
@@ -735,10 +747,10 @@ theorem shiftSum_emb [Fintype A] (e : I ↪ J)
       intro v _
       by_cases h : ∀ j ∉ Set.range e, v j = u j
       · have hh : ∀ j ∉ Set.range e, u j = v j := fun j hj => (h j hj).symm
-        simp [emb, g, h, hh]
+        simp only [emb, g, h, hh, if_true]
       · have hh : ¬ ∀ j ∉ Set.range e, u j = v j := fun h' =>
           h (fun j hj => (h' j hj).symm)
-        simp [emb, g, h, hh]
+        simp only [emb, g, h, hh, if_false, ite_self]
     _ = ∑ w : I → A, g (patch e u w) := (sum_patched e u g).symm
     _ = _ := by
       apply Finset.sum_congr rfl
@@ -753,11 +765,12 @@ def blockEmbedding {s N : ℕ} (hsN : s ≤ N) (start : Fin N) : Fin s ↪ Fin N
     intro i j h
     letI : NeZero N := ⟨Nat.ne_of_gt (Nat.zero_lt_of_lt start.isLt)⟩
     have hh : Fin.castLE hsN i = Fin.castLE hsN j := add_left_cancel h
-    exact Fin.ext (congrArg Fin.val hh)
+    exact Fin.ext (congrArg (fun k : Fin N => k.val) hh)
 
 theorem emb_block {s N d : ℕ} (hsN : s ≤ N) (start : Fin N) (M : ChainMatrix s d) :
     emb (blockEmbedding hsN start) M = embedBlock hsN start M := by
-  rfl
+  ext u v
+  simp only [emb, embedBlock, blockEmbedding, Function.Embedding.coeFn_mk]
 
 end PC3778Geometry
 
@@ -816,16 +829,18 @@ theorem sign_cases (t : ℤ) (x : I → Bool) :
 theorem sign_one_iff (t : ℤ) (x : I → Bool) :
     sign t x = 1 ↔ (count x + t) % 2 = 0 := by
   unfold sign
-  split <;> simp_all
+  split <;> simp_all <;> norm_num
 
 theorem sign_flip (i : I) (t : ℤ) (x : I → Bool) :
     sign t (flip i x) = -sign t x := by
   have hc := count_flip i x
   have hm : (count (flip i x) + t) % 2 = 0 ↔ (count x + t) % 2 ≠ 0 := by
     cases hx : x i <;> simp [hx] at hc <;> omega
-  unfold sign
-  rw [hm]
-  split <;> simp_all
+  by_cases h : (count x + t) % 2 = 0
+  · have hh : (count (flip i x) + t) % 2 ≠ 0 := fun h' => hm.mp h' h
+    simp [sign, h, hh]
+  · have hh : (count (flip i x) + t) % 2 = 0 := hm.mpr h
+    simp [sign, h, hh]
 
 /-- A sum of functions supported on at most r sites is determined by its
 values on either parity class of a Boolean cube with more than 2r sites. -/
@@ -899,7 +914,7 @@ open PC3778Geometry
 
 namespace PC3778Shift
 
-variable {I A : Type*} [Fintype I] [Fintype A] [DecidableEq A]
+variable {I A : Type*} [Fintype I] [Fintype A] [DecidableEq I] [DecidableEq A]
 
 theorem intOcc_total (u : I → A) : ∑ a, intOcc u a = (Fintype.card I : ℤ) := by
   classical
@@ -944,7 +959,7 @@ theorem shiftSum_sum {T : Type*} (S : Finset T)
   by_cases h : intOcc v - intOcc u = δ <;> simp [h, Matrix.sum_apply]
 
 theorem shiftSum_no_input (M : Matrix (I → A) (I → A) ℂ) (δ : A → ℤ) (u : I → A)
-    (h : ∀ v, intOcc v - intOcc u ≠ δ) : shiftSum M δ u = 0 := by
+    (h : ∀ v : I → A, intOcc v - intOcc u ≠ δ) : shiftSum M δ u = 0 := by
   classical
   simp [shiftSum, h]
 
@@ -997,7 +1012,8 @@ theorem even_annihilator_shift {N d : ℕ} (b : Fin d) (H : ChainMatrix N d)
       rw [← hv₀, ← intOcc_eq_iff]
       constructor
       · intro h'
-        exact sub_right_cancel h'
+        have hh := congrArg (fun z : Fin d → ℤ => z + intOcc u) h'
+        simpa only [sub_add_cancel] using hh
       · intro h'
         rw [h']
     have hh := congrFun (hann (occupation v₀) hm) u
@@ -1038,7 +1054,7 @@ theorem large_chain_shift_zero {N d r : ℕ} (hrN : r ≤ N) (hd : 2 ≤ d)
     simp [PC3778Cube.encode, Function.comp_def, he]
   have hsum (y : Fin N → Bool) :
       shiftSum H δ (PC3778Cube.encode b c y) = ∑ j, f j y := by
-    rw [hterms, shiftSum_sum]
+    rw [hterms, shiftSum_sum (Finset.univ : Finset (Fin N))]
     apply Finset.sum_congr rfl
     intro j _
     rw [← emb_block, shiftSum_emb]
@@ -1063,15 +1079,19 @@ theorem all_dicke_of_shift_zero {N d : ℕ} (H : ChainMatrix N d)
       funext a
       have ha := congrFun hh a
       rw [intOcc_fin] at ha
+      change (occupation v a : ℤ) = (m a : ℤ) at ha
       exact_mod_cast ha
     · intro hh
       funext a
       rw [intOcc_fin, hh]
-      rfl
   have hh := PC3778Lift.annihilate_indicator intOcc H (fun δ u => by
     rw [← shiftSum_eq_sector]
     exact h δ u) q
-  simpa [dickeVector, he] using hh
+  have hv : (fun v : Word N d => if intOcc v = q then (1 : ℂ) else 0) = dickeVector N m := by
+    funext v
+    simp only [dickeVector, he]
+  rw [hv] at hh
+  exact hh
 
 end PC3778Shift
 
@@ -1153,6 +1173,7 @@ theorem g_restrict (e : J ↪ I) (M : Matrix (J → A) (J → A) ℂ)
   unfold g PC3778Mobius.component
   apply Finset.sum_congr rfl
   intro T hT
+  dsimp only
   rw [anchor_extend c u S T (Finset.mem_powerset.mp hT)]
 
 theorem g_zero_outside (e : J ↪ I) (M : Matrix (J → A) (J → A) ℂ)
@@ -1259,6 +1280,7 @@ theorem g_zero_negative (e : J ↪ I) (S : Finset I) (h : S ⊆ support e)
     change intOcc v a - intOcc (anchor c (extend c S w) T ∘ e) a = δ a at hv'
     have hp := intOcc_nonneg v a
     omega
+  dsimp only
   rw [hz, mul_zero]
 
 end PC3778Anchor
@@ -1301,7 +1323,7 @@ theorem intOcc_exists (q : A → ℤ) (hq : ∀ a, 0 ≤ q a)
         ∑ z : Z, if z.1 = a then (1 : ℤ) else 0 :=
       Equiv.sum_comp e (fun z : Z => if z.1 = a then (1 : ℤ) else 0)
     _ = ∑ b : A, ∑ _j : Fin (q b).toNat, if b = a then (1 : ℤ) else 0 := by
-      exact Fintype.sum_sigma_type (fun z : Z => if z.1 = a then (1 : ℤ) else 0)
+      first | exact Fintype.sum_sigma (fun z : Z => if z.1 = a then (1 : ℤ) else 0) | exact Fintype.sum_sigma' (fun z : Z => if z.1 = a then (1 : ℤ) else 0) | exact?
     _ = q a := by
       rw [Finset.sum_eq_single a]
       · simp [Int.toNat_of_nonneg (hq a)]
@@ -1465,7 +1487,7 @@ variable {I J A : Type*} [Fintype I] [Fintype J] [Fintype A]
   [DecidableEq I] [DecidableEq J] [DecidableEq A]
 
 /-- The finite set of occupation differences of two local words. -/
-noncomputable def shifts (J A : Type*) [Fintype J] [Fintype A] [DecidableEq A] :
+noncomputable def shifts (J A : Type*) [Fintype J] [Fintype A] [DecidableEq J] [DecidableEq A] :
     Finset (A → ℤ) := by
   classical
   exact (Finset.univ : Finset ((J → A) × (J → A))).image
@@ -1608,12 +1630,13 @@ theorem annihilate_jointSupport {s d : ℕ} (selected : Set (Occupation d))
 
 def offsetEmbedding {r s : ℕ} (hrs : r ≤ s) : Fin r ↪ Fin s where
   toFun := Fin.castLE hrs
-  inj' := fun i j h => Fin.ext (congrArg Fin.val h)
+  inj' := fun i j h => Fin.ext (congrArg (fun k : Fin s => k.val) h)
 
 theorem block_comp {r s N : ℕ} (hrs : r ≤ s) (hsN : s ≤ N) (j : Fin N) :
     (offsetEmbedding hrs).trans (blockEmbedding hsN j) =
       blockEmbedding (hrs.trans hsN) j := by
-  ext i
+  apply Function.Embedding.ext
+  intro i
   change j + Fin.castLE hsN (Fin.castLE hrs i) = j + Fin.castLE (hrs.trans hsN) i
   rfl
 
@@ -1629,7 +1652,7 @@ theorem large_chain_right_factors {N d r : ℕ} (hrN : r ≤ N) (hd : 2 ≤ d)
   have hall (δ : Fin d → ℤ) (u : Word N d) :
       ∑ j, shiftSum (M j) δ (u ∘ e j) = 0 := by
     have hz := large_chain_shift_zero hrN hd hN b H ⟨M, hM⟩ hann δ u
-    rw [hM, shiftSum_sum] at hz
+    rw [hM, shiftSum_sum (Finset.univ : Finset (Fin N))] at hz
     simpa only [e, ← emb_block, shiftSum_emb] using hz
   obtain ⟨K, hK, hzK⟩ := local_decompose e M b hall
   let h₂ : 2 * r ≤ N := by omega
