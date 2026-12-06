@@ -1,0 +1,391 @@
+PC-3778 — actual independent comparator output
+Verified source commit: 2f1e0546bd33f43978ac77bf5f04a847aa706c6d
+Verified source Git blob: 1c17379c5b9eba088bd831d0b2eac16cc9325074
+GitHub Actions: https://github.com/youn34756-ship-it/PC-003778/actions/runs/47655894081
+Command: lake comparator --config=comparator.json
+The submitted Solution.lean is byte-identical to the verified root file.
+Comparator step completed successfully (exit code 0). This is the comparator transcript, not the official platform Python-wrapper JSON verdict. The warning about sorry concerns the unproved Challenge target, not Solution.lean.
+
+--- COMPLETE COMPARATOR STEP OUTPUT ---
+Resolving dependencies
+Building Challenge
+⚠ [9047/9048] Built Challenge (3.9s)
+warning: Challenge.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean:59:8: declaration uses `sorry`
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, evenOccupation_uniformLocalRightFactors, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [9047/9048] Built Solution (8.0s)
+warning: Solution.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Solution.lean:104:0: 'PC3778Partial.bound_positive' depends on axioms: [propext, Quot.sound]
+info: Solution.lean:105:0: 'PC3778Partial.outside_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:106:0: 'PC3778Partial.reference_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:107:0: 'PC3778Partial.occupation_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:183:24: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [embedBlock, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Solution.lean:190:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Solution.lean:204:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+info: Solution.lean:211:0: 'PC3778Small.occupation_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:212:0: 'PC3778Small.full_support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:213:0: 'PC3778Small.full_projector_annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:214:0: 'PC3778Small.full_chain_right_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:319:0: 'PC3778Parity.signed_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:320:0: 'PC3778Parity.parity_rigidity_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:321:0: 'PC3778Parity.parity_rigidity_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:395:0: automatically included section variable(s) unused in theorem `PC3778Mobius.component_sum`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Solution.lean:428:0: 'PC3778Mobius.component_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:429:0: 'PC3778Mobius.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:430:0: 'PC3778Mobius.component_zero_of_unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:431:0: 'PC3778Mobius.local_components_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:456:0: automatically included section variable(s) unused in theorem `PC3778Lift.mem_fiber`:
+  [AddCommGroup V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Solution.lean:538:0: 'PC3778Lift.sector_lift_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:539:0: 'PC3778Lift.sector_lift_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:540:0: 'PC3778Lift.lift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:541:0: 'PC3778Lift.annihilate_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:564:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:559:8: automatically included section variable(s) unused in theorem `PC3778Geometry.patch_inside`:
+  [Fintype J]
+  [DecidableEq I]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq I] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:572:6: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:567:0: automatically included section variable(s) unused in theorem `PC3778Geometry.patch_outside`:
+  [Fintype J]
+  [DecidableEq I]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] [DecidableEq I] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:659:0: automatically included section variable(s) unused in theorem `PC3778Geometry.emb_zero`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:665:0: automatically included section variable(s) unused in theorem `PC3778Geometry.emb_add`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:672:0: automatically included section variable(s) unused in theorem `PC3778Geometry.emb_sub`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:679:0: automatically included section variable(s) unused in theorem `PC3778Geometry.emb_sum`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:685:15: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [emb, Matrix.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Solution.lean:723:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:723:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:723:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:725:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:725:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:725:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:727:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:727:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:688:0: automatically included section variable(s) unused in theorem `PC3778Geometry.emb_trans`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:751:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:751:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:755:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:755:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:769:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Solution.lean:782:0: 'PC3778Geometry.sum_patched' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:783:0: 'PC3778Geometry.intOcc_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:784:0: 'PC3778Geometry.emb_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:785:0: 'PC3778Geometry.shiftSum_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:786:0: 'PC3778Geometry.blockEmbedding' depends on axioms: [propext, Quot.sound]
+warning: Solution.lean:810:0: automatically included section variable(s) unused in theorem `PC3778Cube.flip_away`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:829:0: automatically included section variable(s) unused in theorem `PC3778Cube.sign_cases`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:834:0: automatically included section variable(s) unused in theorem `PC3778Cube.sign_one_iff`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:837:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Solution.lean:837:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Solution.lean:907:0: 'PC3778Cube.count_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:908:0: 'PC3778Cube.sign_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:909:0: 'PC3778Cube.cube_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:910:0: 'PC3778Cube.count_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:911:0: 'PC3778Cube.encode_surjective_at' depends on axioms: [propext, Quot.sound]
+warning: Solution.lean:924:0: automatically included section variable(s) unused in theorem `PC3778Shift.intOcc_total`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:930:0: automatically included section variable(s) unused in theorem `PC3778Shift.intOcc_nonneg`:
+  [Fintype A]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1059:29: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [PC3778Cube.encode, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Solution.lean:1103:0: 'PC3778Shift.even_annihilator_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1104:0: 'PC3778Shift.large_chain_shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1105:0: 'PC3778Shift.all_dicke_of_shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:1121:0: automatically included section variable(s) unused in theorem `PC3778Anchor.mem_support`:
+  [Fintype I]
+  [DecidableEq I]
+  [DecidableEq J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [DecidableEq I] [DecidableEq J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1154:0: automatically included section variable(s) unused in theorem `PC3778Anchor.anchor_extend`:
+  [Fintype I]
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1161:0: automatically included section variable(s) unused in theorem `PC3778Anchor.anchor_inter`:
+  [Fintype A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1165:8: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [anchor, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Solution.lean:1203:16: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [anchor, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Solution.lean:1221:0: automatically included section variable(s) unused in theorem `PC3778Anchor.intOcc_anchor_le`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1232:0: automatically included section variable(s) unused in theorem `PC3778Anchor.intOcc_const_zero`:
+  [Fintype A]
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1237:0: automatically included section variable(s) unused in theorem `PC3778Anchor.anchor_local_patch`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1247:10: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [anchor, extend, i.property]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Solution.lean:1293:0: 'PC3778Anchor.g_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1294:0: 'PC3778Anchor.g_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1295:0: 'PC3778Anchor.intOcc_anchor_local_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1296:0: 'PC3778Anchor.g_zero_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:1331:86: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Solution.lean:1331:159: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Solution.lean:1331:86: Unused tactic linter: `exact Fintype.sum_sigma' (fun z : Z => if z.1 = a then (1 : ℤ) else 0)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Solution.lean:1331:159: Unused tactic linter: `exact?` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Solution.lean:1369:0: 'PC3778Feasible.intOcc_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1370:0: 'PC3778Feasible.g_zero_empty_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:1402:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:1402:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:1403:20: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:1403:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:1411:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:1418:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: Solution.lean:1422:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: Solution.lean:1441:18: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+info: Solution.lean:1479:0: 'PC3778Correction.correction_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1480:0: 'PC3778Correction.totalCorrection_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1481:0: 'PC3778Correction.totalCorrection_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:1513:0: automatically included section variable(s) unused in theorem `PC3778Decompose.reference_exists`:
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Solution.lean:1529:17: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+info: Solution.lean:1592:0: 'PC3778Decompose.local_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:1638:14: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Solution.lean:1638:16: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Solution.lean:1707:0: 'PC3778Final.annihilate_jointSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1708:0: 'PC3778Final.large_chain_right_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1709:0: 'PC3778Final.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1721:0: 'evenOccupation_uniformLocalRightFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9048 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, evenOccupation_uniformLocalRightFactors, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
